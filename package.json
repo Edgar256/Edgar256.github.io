@@ -44,7 +44,8 @@
     "deploy": "gh-pages -d build",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "build:land": "node scripts/build-land-dots.mjs"
   },
   "eslintConfig": {
     "extends": [
@@ -65,6 +66,9 @@
     ]
   },
   "devDependencies": {
-    "gh-pages": "^5.0.0"
+    "d3-geo": "^3.1.2",
+    "gh-pages": "^5.0.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }
