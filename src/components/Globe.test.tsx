@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import Globe from "./Globe";
 
 function makeContext() {
@@ -69,4 +69,12 @@ test("removes resize listener on unmount", () => {
   unmount();
   const removed = remove.mock.calls.filter(([t]) => t === "resize");
   expect(removed[0][1]).toBe(added[0][1]);
+});
+
+test("redraws with new colours when the theme changes under reduced motion", async () => {
+  reduced = true;
+  render(<Globe />);
+  const before = ctx.arc.mock.calls.length;
+  document.documentElement.dataset.theme = "light";
+  await waitFor(() => expect(ctx.arc.mock.calls.length).toBeGreaterThan(before));
 });

@@ -164,6 +164,15 @@ export default function Globe({ className }: { className?: string }) {
     };
     window.addEventListener("resize", onResize);
 
+    // A static (reduced-motion) frame must repaint when the theme changes.
+    const themeObserver = new MutationObserver(() => {
+      if (reduced) draw(0);
+    });
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-theme"],
+    });
+
     let observer: IntersectionObserver | undefined;
     if (typeof IntersectionObserver !== "undefined") {
       observer = new IntersectionObserver(([entry]) => {
@@ -198,6 +207,7 @@ export default function Globe({ className }: { className?: string }) {
     return () => {
       stop();
       observer?.disconnect();
+      themeObserver.disconnect();
       window.removeEventListener("resize", onResize);
       canvas.removeEventListener("pointerdown", onDown);
       canvas.removeEventListener("pointermove", onMove);
