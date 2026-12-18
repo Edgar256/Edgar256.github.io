@@ -1,0 +1,30 @@
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0b1020;
+  --surface: #121a30;
+  --line: #243050;
+  --text: #e8ecf5;
+  --muted: #8a94ad;
+  --accent: #f5b93a;
+  --on-accent: #0b1020;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --line: #d9dfea;
+  --text: #0f172a;
+  --muted: #5b6478;
+  --accent: #b7791f;
+  --on-accent: #ffffff;
+}
+
+:root {
+  --font-display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+  --radius: 14px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(4.5rem, 10vw, 8rem);
+}

@@ -1,27 +1,38 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from "react";
 
-// Create a ThemeContext to hold the current theme
+type Theme = "dark" | "light";
+
 export const ThemeContext = createContext({
   isDark: true,
   toggleTheme: () => {},
 });
 
-// Create a ThemeProvider that will provide the ThemeContext to your app
+function readStoredTheme(): Theme {
+  try {
+    const stored = window.localStorage.getItem("theme");
+    return stored === "light" || stored === "dark" ? stored : "dark";
+  } catch {
+    return "dark";
+  }
+}
+
 export const ThemeProvider = ({ children }) => {
-  const [isDark, setIsDark] = useState(true);
+  const [theme, setTheme] = useState<Theme>(readStoredTheme);
 
-  // Create a toggle function that will toggle between light and dark mode
-  const toggleTheme = () => {
-    setIsDark(!isDark)
-  };
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    try {
+      window.localStorage.setItem("theme", theme);
+    } catch {
+      /* storage unavailable: theme still applies for this visit */
+    }
+  }, [theme]);
 
-  // Pass the current theme and toggle function to the ThemeContext
   const value = {
-    isDark,
-    toggleTheme,
+    isDark: theme === "dark",
+    toggleTheme: () => setTheme((t) => (t === "dark" ? "light" : "dark")),
   };
 
-  // Return the ThemeProvider with the ThemeContext value and children
   return (
     <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
   );
