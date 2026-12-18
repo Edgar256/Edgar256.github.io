@@ -1,8 +1,12 @@
-import ReviewsCarousel from "./ReviewsCarousel";
-import { Animated } from "react-animated-css";
-import { useInView } from "react-intersection-observer";
+export type Review = {
+  author: string;
+  img: string;
+  title: string;
+  relationship: string;
+  comment: string;
+};
 
-const reviews = [
+export const reviews: Review[] = [
   {
     author: "Kirunda Brian",
     img: "brian.jpg",
@@ -21,28 +25,3 @@ const reviews = [
       "I highly recommend Edgar for his exceptional contributions as a Software Engineer. He consistently delivers high-quality solutions, showcases a proactive mindset, and adapts well to new technologies. Edgar is not only technically proficient but also a collaborative team player with strong communication skills. His reliability, ownership of work, and dedication make him an invaluable asset to any team or project. Edgar would be a fantastic addition to any organization seeking a talented and dedicated Software Engineer.",
   },
 ];
-
-export default function ReviewsSection() {
-  const { ref, inView } = useInView({
-    triggerOnce: true, // Ensures animation runs only once
-    threshold: 0.5, // Determines when the element is considered in view
-  });
-
-  return (
-    <Animated
-      animationIn="zoomIn"
-      animationOut="fadeOut"
-      isVisible={inView}
-      animationInDelay={5}
-      animationInDuration={1500}
-      className="position-relative min-vh-100 my-5 py-5 d-flex justify-content-center align-items-center"
-    >
-      <div className="w-100" ref={ref}>
-        <div className="display-4 py-5 text-center mb-5">Reviews</div>
-        <div className="" id="reviews">
-          <ReviewsCarousel reviews={reviews} />
-        </div>
-      </div>
-    </Animated>
-  );
-}

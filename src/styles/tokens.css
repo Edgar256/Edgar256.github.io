@@ -8,6 +8,7 @@
   --muted: #8a94ad;
   --accent: #f5b93a;
   --on-accent: #0b1020;
+  --danger: #ff8085;
 }
 
 :root[data-theme="light"] {
@@ -19,6 +20,7 @@
   --muted: #5b6478;
   --accent: #b7791f;
   --on-accent: #ffffff;
+  --danger: #b42318;
 }
 
 :root {
