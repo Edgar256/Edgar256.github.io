@@ -150,3 +150,140 @@
     width: 100%;
   }
 }
+
+/* Shared section spacing */
+.section {
+  padding-block: var(--section-space);
+  scroll-margin-top: 4.5rem;
+}
+
+/* Tool strip */
+.tool-strip {
+  overflow: hidden;
+  border-block: 1px solid var(--line);
+  padding-block: 1.1rem;
+}
+
+.tool-track {
+  display: flex;
+  width: max-content;
+  animation: tool-scroll 40s linear infinite;
+}
+
+.tool-strip:hover .tool-track,
+.tool-strip:focus-within .tool-track {
+  animation-play-state: paused;
+}
+
+.tool-list {
+  display: flex;
+  gap: 2.5rem;
+  padding: 0 1.25rem;
+  margin: 0;
+  list-style: none;
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+@keyframes tool-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tool-track {
+    animation: none;
+    width: auto;
+  }
+
+  .tool-list {
+    flex-wrap: wrap;
+    white-space: normal;
+  }
+
+  .tool-list[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Services */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 1px;
+  margin-top: 2.5rem;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.service {
+  grid-column: span 2;
+  padding: 2rem;
+  background: var(--bg);
+}
+
+.service-wide {
+  grid-column: span 4;
+}
+
+.service-proof {
+  margin: 1.25rem 0 0;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+@media (max-width: 860px) {
+  .service,
+  .service-wide {
+    grid-column: span 6;
+  }
+}
+
+/* Experience */
+.timeline {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.job {
+  display: grid;
+  grid-template-columns: 14rem 1fr;
+  gap: 2rem;
+  padding-block: 2rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.job-period {
+  margin: 0;
+  color: var(--muted);
+}
+
+.job-points {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+  max-width: 62ch;
+}
+
+.job-points li {
+  margin-bottom: 0.35rem;
+}
+
+.job-stack {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+@media (max-width: 700px) {
+  .job {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
