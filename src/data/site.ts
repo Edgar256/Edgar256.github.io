@@ -100,8 +100,8 @@ export const contact = {
 };
 
 export const navItems: Array<{ id: string; label: string }> = [
-  { id: "work", label: "Work" },
   { id: "services", label: "Services" },
+  { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
   { id: "reviews", label: "Reviews" },
   { id: "contact", label: "Contact" },

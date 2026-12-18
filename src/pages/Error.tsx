@@ -1,12 +1,13 @@
-import ParticlesBackground from '../components/ParticlesBackground';
+import { Link } from "react-router-dom";
 
 export default function Error() {
   return (
-    <div>
-      <ParticlesBackground />
-      <div className="container position-relative min-vh-100 d-flex justify-content-center align-items-center text-white fs-1">
-        You have reached the end of the internet
-      </div>
-    </div>
+    <main className="container section">
+      <h1>Page not found</h1>
+      <p className="muted">That address doesn't lead anywhere on this site.</p>
+      <Link className="btn btn-primary" to="/">
+        Back to home
+      </Link>
+    </main>
   );
 }

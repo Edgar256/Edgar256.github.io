@@ -4,6 +4,8 @@ import SimpleImageSlider from "react-simple-image-slider";
 import projects from "../data/projects";
 import { useThemeContext } from "../contexts/ContextProvider";
 import { tidy } from "../lib/text";
+import Contact from "../components/Contact";
+import Footer from "../components/Footer";
 
 export default function Project() {
   const { id } = useParams();
@@ -103,6 +105,8 @@ export default function Project() {
           )}
         </div>
       </main>
+      <Contact />
+      <Footer />
     </>
   );
 }

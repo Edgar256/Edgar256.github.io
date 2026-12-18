@@ -15,7 +15,7 @@ function GoogleAnalyticsTracker() {
   const location = useLocation();
 
   useEffect(() => {
-    window.gtag("config", "G-V7ELZ933M3", {
+    window.gtag?.("config", "G-V7ELZ933M3", {
       page_path: location.pathname,
     });
   }, [location]);

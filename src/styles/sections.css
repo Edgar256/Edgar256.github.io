@@ -154,8 +154,13 @@
 /* Shared section spacing */
 .section {
   padding-block: var(--section-space);
-  scroll-margin-top: 4.5rem;
+  scroll-margin-top: 6rem;
 }
+
+.section + .section {
+  padding-top: 0;
+}
+
 
 /* Tool strip */
 .tool-strip {
@@ -223,13 +228,17 @@
 }
 
 .service {
-  grid-column: span 2;
+  grid-column: span 3;
   padding: 2rem;
   background: var(--bg);
 }
 
 .service-wide {
   grid-column: span 4;
+}
+
+.service-wide + .service {
+  grid-column: span 2;
 }
 
 .service-proof {
@@ -240,7 +249,8 @@
 
 @media (max-width: 860px) {
   .service,
-  .service-wide {
+  .service-wide,
+  .service-wide + .service {
     grid-column: span 6;
   }
 }
