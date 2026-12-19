@@ -4,8 +4,7 @@ import { landDots } from "../data/landDots";
 
 const TILT = 18;
 const DEG_PER_SECOND = 6;
-const ARC_PERIOD = 12000;
-const ARC_STAGGER = 3000;
+const ARC_PERIOD = 5000;
 const ARC_STEPS = 48;
 
 const DESTINATIONS: LatLon[] = [
@@ -13,7 +12,16 @@ const DESTINATIONS: LatLon[] = [
   { lat: 25.2, lon: 55.27 }, // Dubai
   { lat: 1.35, lon: 103.82 }, // Singapore
   { lat: 40.71, lon: -74.0 }, // New York
+  { lat: 6.52, lon: 3.38 }, // Lagos
+  { lat: -26.2, lon: 28.05 }, // Johannesburg
+  { lat: 19.08, lon: 72.88 }, // Mumbai
+  { lat: 35.68, lon: 139.69 }, // Tokyo
+  { lat: -23.55, lon: -46.63 }, // Sao Paulo
+  { lat: 50.11, lon: 8.68 }, // Frankfurt
+  { lat: -33.87, lon: 151.21 }, // Sydney
+  { lat: 37.77, lon: -122.42 }, // San Francisco
 ];
+const ARC_STAGGER = ARC_PERIOD / DESTINATIONS.length;
 const ARCS = DESTINATIONS.map((d) => greatCircle(KAMPALA, d, ARC_STEPS));
 
 export default function Globe({ className }: { className?: string }) {

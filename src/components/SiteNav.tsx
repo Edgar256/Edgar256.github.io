@@ -51,7 +51,7 @@ export default function SiteNav({
             {isDark ? "Light theme" : "Dark theme"}
           </button>
           <button className="btn btn-primary nav-cta" onClick={() => go("contact")}>
-            Hire me
+            Get in touch
           </button>
         </nav>
       </div>

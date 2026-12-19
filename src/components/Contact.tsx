@@ -6,6 +6,14 @@ export default function Contact() {
     <section className="section" id="contact">
       <div className="container contact-grid">
         <div>
+          <img
+            className="contact-photo"
+            src={`${process.env.PUBLIC_URL}/images/edgar-portrait.jpg`}
+            alt="Edgar Tinkamanyire"
+            width={112}
+            height={112}
+            loading="lazy"
+          />
           <h2>Let's work together</h2>
           <p className="muted">
             Tell me about your project and I will reply with how I would approach it.

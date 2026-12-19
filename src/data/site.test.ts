@@ -7,12 +7,13 @@ test("has four services and each proof uses only a CV number", () => {
   }
 });
 
-test("experience has three entries, newest first", () => {
-  expect(experience).toHaveLength(3);
+test("experience lists every role, newest first", () => {
+  expect(experience).toHaveLength(4);
   expect(experience.map((e) => e.company)).toEqual([
     "ShareCARD",
     "Simba Group Limited",
     "Pixabits Group Limited",
+    "Mobile Paradigm Group",
   ]);
 });
 

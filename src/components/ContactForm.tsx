@@ -1,9 +1,11 @@
 import { useState } from "react";
 import { useForm, ValidationError } from "@formspree/react";
+import { countries, DEFAULT_COUNTRY } from "../data/countries";
 
 export default function ContactForm() {
   const [state, handleSubmit] = useForm("mjvqqbak");
   const [error, setError] = useState("");
+  const [country, setCountry] = useState(DEFAULT_COUNTRY);
 
   const onSubmit = async (e) => {
     e.preventDefault();
@@ -15,7 +17,11 @@ export default function ContactForm() {
         return;
       }
     }
-    await handleSubmit(e);
+    // Send the country code and number together as one phone value.
+    const data = new FormData(form);
+    const dial = countries.find((c) => c.iso === country)?.dial ?? "";
+    data.set("phone", `${dial} ${String(data.get("phone") ?? "").trim()}`);
+    await handleSubmit(data);
   };
 
   if (state.succeeded) {
@@ -33,7 +39,20 @@ export default function ContactForm() {
       <ValidationError prefix="Email" field="email" errors={state.errors} />
 
       <label htmlFor="phone">Telephone</label>
-      <input id="phone" type="tel" name="phone" autoComplete="tel" />
+      <div className="phone-field">
+        <select
+          aria-label="Country code"
+          value={country}
+          onChange={(e) => setCountry(e.target.value)}
+        >
+          {countries.map((c) => (
+            <option key={c.iso} value={c.iso}>
+              {c.name} ({c.dial})
+            </option>
+          ))}
+        </select>
+        <input id="phone" type="tel" name="phone" autoComplete="tel-national" inputMode="tel" />
+      </div>
       <ValidationError prefix="Phone" field="phone" errors={state.errors} />
 
       <label htmlFor="title">Message title</label>

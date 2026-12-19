@@ -1,20 +1,20 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import Hero from "./Hero";
 
-jest.mock("./Globe", () => () => <div data-testid="globe" />);
-
-test("shows availability badge and globe", () => {
-  render(<Hero onHire={() => {}} onWork={() => {}} />);
-  expect(screen.getByText(/available for freelance work/i)).toBeInTheDocument();
-  expect(screen.getByTestId("globe")).toBeInTheDocument();
+test("shows availability badge and portrait", () => {
+  render(<Hero onHire={() => {}} />);
+  expect(screen.getByText(/open to senior engineering roles/i)).toBeInTheDocument();
+  expect(screen.getByRole("img", { name: /portrait of edgar/i })).toBeInTheDocument();
 });
 
-test("buttons call their handlers", () => {
+test("CV link points at the resume", () => {
+  render(<Hero onHire={() => {}} />);
+  expect(screen.getByRole("link", { name: /read my cv/i })).toHaveAttribute("href", expect.stringContaining(".pdf"));
+});
+
+test("button calls its handler", () => {
   const onHire = jest.fn();
-  const onWork = jest.fn();
-  render(<Hero onHire={onHire} onWork={onWork} />);
-  fireEvent.click(screen.getByRole("button", { name: /hire me/i }));
-  fireEvent.click(screen.getByRole("button", { name: /see my work/i }));
+  render(<Hero onHire={onHire} />);
+  fireEvent.click(screen.getByRole("button", { name: /get in touch/i }));
   expect(onHire).toHaveBeenCalledTimes(1);
-  expect(onWork).toHaveBeenCalledTimes(1);
 });

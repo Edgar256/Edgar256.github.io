@@ -24,9 +24,12 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "build": "react-scripts build",
+    "postbuild": "node scripts/postbuild-seo.mjs",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "build:land": "node scripts/build-land-dots.mjs"
+    "build:land": "node scripts/build-land-dots.mjs",
+    "build:portrait": "python3 scripts/build-portrait-dots.py",
+    "build:og": "python3 scripts/build-og-image.py"
   },
   "eslintConfig": {
     "extends": [

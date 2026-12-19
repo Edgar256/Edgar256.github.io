@@ -5,6 +5,7 @@ import {
   Routes,
   useLocation,
 } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop";
 import Error from "./pages/Error";
 import Landing from "./pages/Landing";
 import Project from "./pages/Project";
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="/project/:id" element={<Project />} />
           <Route path="/*" element={<Error />} />
         </Routes>
+        <ScrollToTop />
       </Router>
     </ThemeProvider>
   );

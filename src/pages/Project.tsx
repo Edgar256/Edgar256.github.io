@@ -4,6 +4,7 @@ import SimpleImageSlider from "react-simple-image-slider";
 import projects from "../data/projects";
 import { useThemeContext } from "../contexts/ContextProvider";
 import { tidy } from "../lib/text";
+import { DEFAULT_DESCRIPTION, summarize, usePageMeta } from "../lib/seo";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 
@@ -14,6 +15,14 @@ export default function Project() {
   const [width, setWidth] = useState(640);
 
   const project = projects.find((p) => String(p.id) === id);
+
+  usePageMeta(
+    project
+      ? `${tidy(project.name)}, ${tidy(project.role)} | Edgar Tinkamanyire`
+      : "Project not found | Edgar Tinkamanyire",
+    project ? summarize(project.description) : DEFAULT_DESCRIPTION,
+    project ? `/project/${project.id}/` : "/"
+  );
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -29,6 +38,15 @@ export default function Project() {
     return () => window.removeEventListener("resize", measure);
   }, [project]);
 
+  const goContact = () => {
+    const el = document.getElementById("contact");
+    if (!el) return;
+    const reduced =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+  };
+
   const header = (
     <header className="site-header">
       <div className="container site-nav">
@@ -39,9 +57,19 @@ export default function Project() {
           <Link className="nav-link" to="/">
             Back to home
           </Link>
+          {project && (
+            <Link className="nav-link" to="/#work">
+              All work
+            </Link>
+          )}
           <button className="nav-link" aria-pressed={!isDark} onClick={toggleTheme}>
             {isDark ? "Light theme" : "Dark theme"}
           </button>
+          {project && (
+            <button className="btn btn-primary nav-cta" onClick={goContact}>
+              Get in touch
+            </button>
+          )}
         </div>
       </div>
     </header>
@@ -67,12 +95,51 @@ export default function Project() {
     ...(project.photos || []).map((f: string) => `${process.env.PUBLIC_URL}/images/${f}`),
   ];
 
+  const index = projects.indexOf(project);
+  const prev = projects[(index - 1 + projects.length) % projects.length];
+  const next = projects[(index + 1) % projects.length];
+  const contribution: string[] = project.contribution || [];
+
   return (
     <>
       {header}
       <main className="container section project-page">
         <h1 className="project-title">{tidy(project.name)}</h1>
-        <p className="muted">{tidy(project.role)}</p>
+
+        <dl className="project-summary">
+          <div>
+            <dt>Role</dt>
+            <dd>{tidy(project.role)}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>
+              <ul className="chips" aria-label="Technologies">
+                {project.tech.map((t: string) => (
+                  <li key={t}>{tidy(t)}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+          {(project.websiteURL || project.codeURL) && (
+            <div>
+              <dt>Links</dt>
+              <dd className="work-links">
+                {project.websiteURL && (
+                  <a className="btn btn-primary" href={project.websiteURL} target="_blank" rel="noopener noreferrer">
+                    Visit website
+                  </a>
+                )}
+                {project.codeURL && (
+                  <a className="btn btn-ghost" href={project.codeURL} target="_blank" rel="noopener noreferrer">
+                    View code
+                  </a>
+                )}
+              </dd>
+            </div>
+          )}
+        </dl>
+
         <div ref={sliderBox} className="project-slider">
           {images.length > 0 && (
             <SimpleImageSlider
@@ -86,24 +153,45 @@ export default function Project() {
             />
           )}
         </div>
-        <p>{project.descriptionFull}</p>
-        <ul className="chips" aria-label="Technologies">
-          {project.tech.map((t: string) => (
-            <li key={t}>{t}</li>
-          ))}
-        </ul>
-        <div className="work-links">
-          {project.websiteURL && (
-            <a className="btn btn-primary" href={project.websiteURL} target="_blank" rel="noopener noreferrer">
-              Visit website
-            </a>
+
+        <div className="project-body">
+          <section aria-labelledby="overview-h">
+            <h2 id="overview-h">Overview</h2>
+            <p>{project.descriptionFull}</p>
+          </section>
+
+          {project.roleRecap && (
+            <section aria-labelledby="role-h">
+              <h2 id="role-h">My role</h2>
+              <p>{project.roleRecap}</p>
+            </section>
           )}
-          {project.codeURL && (
-            <a className="btn btn-ghost" href={project.codeURL} target="_blank" rel="noopener noreferrer">
-              View code
-            </a>
+
+          {contribution.length > 0 && (
+            <section aria-labelledby="did-h">
+              <h2 id="did-h">What I did</h2>
+              <ul className="project-list">
+                {contribution.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </section>
           )}
         </div>
+
+        <nav className="project-pager" aria-label="More projects">
+          <Link to={`/project/${prev.id}`} rel="prev">
+            <span className="muted">Previous project</span>
+            <strong>{tidy(prev.name)}</strong>
+          </Link>
+          <Link className="project-pager-all" to="/#work">
+            All work
+          </Link>
+          <Link to={`/project/${next.id}`} rel="next">
+            <span className="muted">Next project</span>
+            <strong>{tidy(next.name)}</strong>
+          </Link>
+        </nav>
       </main>
       <Contact />
       <Footer />

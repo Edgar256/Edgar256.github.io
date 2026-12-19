@@ -35,3 +35,25 @@ test("known project id shows its name", () => {
     new RegExp(projects[0].name.split(" ")[0], "i")
   );
 });
+
+test("shows the summary, role, contribution and a way to the next project", () => {
+  at("/project/1");
+  const p = projects[0] as any;
+  expect(screen.getByText("Role")).toBeInTheDocument();
+  expect(screen.getByRole("heading", { level: 2, name: /my role/i })).toBeInTheDocument();
+  expect(screen.getByText(p.contribution[0])).toBeInTheDocument();
+  expect(screen.getByText(p.contribution[p.contribution.length - 1])).toBeInTheDocument();
+  expect(screen.queryByText(/show \d+ more/i)).not.toBeInTheDocument();
+  const next = screen.getByRole("link", { name: /next project/i });
+  expect(next).toHaveAttribute("href", `/project/${projects[1].id}`);
+  expect(screen.getByRole("link", { name: /previous project/i })).toHaveAttribute(
+    "href",
+    `/project/${projects[projects.length - 1].id}`
+  );
+});
+
+test("nav links back to the work grid and to contact", () => {
+  at("/project/1");
+  expect(screen.getAllByRole("link", { name: /all work/i })[0]).toHaveAttribute("href", "/#work");
+  expect(screen.getByRole("button", { name: /get in touch/i })).toBeInTheDocument();
+});

@@ -29,3 +29,11 @@ test("contact shows channels and the form fields", () => {
   expect(screen.getByLabelText(/message body/i)).toBeInTheDocument();
   expect(screen.getByRole("button", { name: /send message/i })).toBeInTheDocument();
 });
+
+test("phone has a country code selector defaulting to Uganda", () => {
+  render(<Contact />);
+  const select = screen.getByRole("combobox", { name: /country code/i }) as HTMLSelectElement;
+  expect(select.value).toBe("UG");
+  expect(select.selectedOptions[0]).toHaveTextContent("Uganda (+256)");
+  expect(screen.getByLabelText(/telephone/i)).toBeInTheDocument();
+});

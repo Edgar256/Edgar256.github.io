@@ -22,27 +22,26 @@ export type Service = { title: string; summary: string; proof?: string };
 
 export const services: Service[] = [
   {
-    title: "Web apps and APIs",
+    title: "Full stack, end to end",
     summary:
-      "Secure, scalable back ends and the interfaces on top of them, built with NestJS, Node.js, React and Angular.",
+      "I own a feature from the database to the screen: React and Angular front ends, NestJS and Node.js APIs, SQL and Mongo data, shipped on AWS.",
     proof: "APIs I delivered at ShareCARD lifted user engagement by 20%.",
   },
   {
-    title: "Mobile apps",
+    title: "Agile delivery",
     summary:
-      "React Native apps with Node.js and MongoDB back ends, including automatic updates and WhatsApp messaging integrations.",
+      "I break work into small increments, plan and review them with the team, and keep CI/CD pipelines green so every sprint ends with something shippable.",
   },
   {
-    title: "DevOps and CI/CD",
+    title: "Lead and mentor",
     summary:
-      "Docker, Ansible, Bitbucket and Jenkins pipelines, AWS migrations, and monitoring that catches problems early.",
-    proof:
-      "Monitoring work cut downtime by 35%; security work cut vulnerabilities by 40%.",
+      "I guide junior developers through DevOps and delivery practice, and write the tests and workflows that let a team move faster without breaking things.",
   },
   {
-    title: "Data dashboards",
+    title: "Reliable and secure by default",
     summary:
-      "Analytics platforms and dashboards on AWS Athena and Preset.io that turn raw data into decisions.",
+      "Monitoring, error handling and security review happen while building, not after, including when moving on-premises services to AWS.",
+    proof: "35% less downtime at ShareCARD; 40% fewer vulnerabilities at Simba Group.",
   },
 ];
 
@@ -56,7 +55,7 @@ export type Job = {
 
 export const experience: Job[] = [
   {
-    role: "Senior Full Stack Engineer",
+    role: "Senior FullStack Software Engineer",
     company: "ShareCARD",
     period: "Aug 2024 – Present",
     points: [
@@ -90,6 +89,17 @@ export const experience: Job[] = [
     ],
     stack: ["React Native", "MongoDB", "Node.js", "Jest"],
   },
+  {
+    role: "Software Engineer",
+    company: "Mobile Paradigm Group",
+    period: "Jan 2018 – Sept 2022",
+    points: [
+      "Built and maintained web applications with PHP and MySQL back ends.",
+      "Developed responsive front ends with HTML5 and CSS3.",
+      "Built cross-platform mobile apps with Ionic.",
+    ],
+    stack: ["PHP", "HTML5", "CSS3", "Ionic", "MySQL"],
+  },
 ];
 
 export const contact = {
@@ -100,9 +110,10 @@ export const contact = {
 };
 
 export const navItems: Array<{ id: string; label: string }> = [
-  { id: "services", label: "Services" },
+  { id: "how-i-work", label: "How I work" },
   { id: "work", label: "Work" },
   { id: "experience", label: "Experience" },
+  { id: "pipeline", label: "Delivery" },
   { id: "reviews", label: "Reviews" },
   { id: "contact", label: "Contact" },
 ];
