@@ -29,7 +29,8 @@
     "eject": "react-scripts eject",
     "build:land": "node scripts/build-land-dots.mjs",
     "build:portrait": "python3 scripts/build-portrait-dots.py",
-    "build:og": "python3 scripts/build-og-image.py"
+    "build:og": "python3 scripts/build-og-image.py",
+    "build:favicon": "python3 scripts/build-favicon.py"
   },
   "eslintConfig": {
     "extends": [
