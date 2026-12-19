@@ -4,7 +4,6 @@
   "private": true,
   "dependencies": {
     "@formspree/react": "^2.5.1",
-    "@popperjs/core": "^2.11.6",
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
     "@testing-library/user-event": "^13.5.0",
@@ -12,32 +11,12 @@
     "@types/node": "^16.18.16",
     "@types/react": "^18.0.28",
     "@types/react-dom": "^18.0.11",
-    "animated-cursor": "^1.1.1",
-    "bootstrap": "^5.2.3",
-    "bootstrap-icons": "^1.10.3",
-    "bootstrap5-toggle": "^5.0.4",
-    "jquery": "^3.6.4",
-    "popper.js": "^1.16.1",
     "react": "^18.2.0",
-    "react-animated-css": "^1.2.1",
-    "react-bootstrap": "^2.9.1",
     "react-dom": "^18.2.0",
-    "react-intersection-observer": "^9.10.1",
-    "react-particles": "^2.9.3",
-    "react-popper": "^2.3.0",
-    "react-rating-stars-component": "^2.2.0",
     "react-router-dom": "^6.9.0",
     "react-scripts": "5.0.1",
-    "react-scroll": "^1.8.9",
     "react-simple-image-slider": "^2.4.1",
-    "react-slick": "^0.29.0",
-    "slick-carousel": "^1.8.1",
-    "tsparticles": "^2.9.3",
-    "tsparticles-engine": "^2.9.3",
-    "tsparticles-preset-links": "^2.9.3",
-    "tsparticles-preset-snow": "^2.9.3",
     "typescript": "^4.9.5",
-    "typewriter-effect": "^2.19.0",
     "web-vitals": "^2.1.4"
   },
   "scripts": {
@@ -45,8 +24,12 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build",
     "build": "react-scripts build",
+    "postbuild": "node scripts/postbuild-seo.mjs",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "build:land": "node scripts/build-land-dots.mjs",
+    "build:portrait": "python3 scripts/build-portrait-dots.py",
+    "build:og": "python3 scripts/build-og-image.py"
   },
   "eslintConfig": {
     "extends": [
@@ -67,6 +50,9 @@
     ]
   },
   "devDependencies": {
-    "gh-pages": "^5.0.0"
+    "d3-geo": "^3.1.2",
+    "gh-pages": "^5.0.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
   }
 }
