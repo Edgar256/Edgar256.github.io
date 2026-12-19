@@ -94,7 +94,8 @@ export const experience: Job[] = [
     company: "Mobile Paradigm Group",
     period: "Jan 2018 – Sept 2022",
     points: [
-      "Built and maintained web applications with PHP and MySQL back ends.",
+      "Built and maintained web applications with PHP and MySQL back ends, serving about 5,000 users.",
+      "Reduced page load time by 40%.",
       "Developed responsive front ends with HTML5 and CSS3.",
       "Built cross-platform mobile apps with Ionic.",
     ],

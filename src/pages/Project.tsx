@@ -7,6 +7,7 @@ import { tidy } from "../lib/text";
 import { DEFAULT_DESCRIPTION, summarize, usePageMeta } from "../lib/seo";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import Logo from "../components/Logo";
 
 export default function Project() {
   const { id } = useParams();
@@ -51,7 +52,7 @@ export default function Project() {
     <header className="site-header">
       <div className="container site-nav">
         <Link className="brand" to="/">
-          Edgar Tinkamanyire
+          <Logo />
         </Link>
         <div className="nav-links is-open">
           <Link className="nav-link" to="/">

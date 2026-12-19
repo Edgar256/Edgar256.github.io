@@ -2,6 +2,7 @@ import { render, screen, within } from "@testing-library/react";
 import ToolStrip from "./ToolStrip";
 import Services from "./Services";
 import Experience from "./Experience";
+import Footer from "./Footer";
 
 jest.mock("./Globe", () => () => <div data-testid="globe" />);
 
@@ -29,4 +30,14 @@ test("Experience renders an ordered list of four jobs", () => {
   expect(screen.getByText("Senior FullStack Software Engineer")).toBeInTheDocument();
   expect(container.querySelectorAll(".job-current")).toHaveLength(1);
   expect(list.children[0]).toHaveClass("job-current");
+});
+
+test("Footer shows the seal, the name, links and the copyright line", () => {
+  render(<Footer />);
+  expect(screen.getByText("Edgar Tinkamanyire")).toBeInTheDocument();
+  expect(screen.getByText("Senior FullStack Software Engineer")).toBeInTheDocument();
+  expect(screen.getByText(/© \d{4} Edgar Tinkamanyire/)).toBeInTheDocument();
+  for (const name of ["GitHub", "LinkedIn", "Email", "CV"]) {
+    expect(screen.getByRole("link", { name })).toBeInTheDocument();
+  }
 });

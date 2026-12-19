@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useThemeContext } from "../contexts/ContextProvider";
 import { navItems } from "../data/site";
+import Logo from "./Logo";
 
 export default function SiteNav({
   onNavigate,
@@ -19,7 +20,7 @@ export default function SiteNav({
     <header className="site-header">
       <div className="container site-nav">
         <a className="brand" href="#top" onClick={() => setOpen(false)}>
-          Edgar Tinkamanyire
+          <Logo />
         </a>
         <button
           className="nav-toggle"
