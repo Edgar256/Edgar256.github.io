@@ -4,13 +4,18 @@ import techStack from "../data/techStack";
 import { tidy } from "../lib/text";
 import WorkCard, { ProjectData } from "./WorkCard";
 
+// Partial match lets "PAYMENTS" catch "PESAPAL PAYMENTS". "AI" must be a whole word,
+// or it would also catch tags such as "TAILWIND".
+const matches = (tag: string, filter: string) =>
+  filter === "AI" ? /\bAI\b/i.test(tag) : tag.toLowerCase().includes(filter.toLowerCase());
+
 export default function Work() {
   const [filter, setFilter] = useState("ALL");
   const all = projects as ProjectData[];
   const shown =
     filter === "ALL"
       ? all
-      : all.filter((p) => p.tech.some((t) => t.toLowerCase().includes(filter.toLowerCase())));
+      : all.filter((p) => p.tech.some((t) => matches(t, filter)));
 
   return (
     <section className="section" id="work">

@@ -22,3 +22,11 @@ test("filter chip narrows the list and reports its pressed state", () => {
   fireEvent.click(screen.getByRole("button", { name: "All" }));
   expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(projects.length);
 });
+
+test.each(["AI", "Machine Learning", "Python"])("the %s filter shows matching projects", (name) => {
+  render(<MemoryRouter><Work /></MemoryRouter>);
+  fireEvent.click(screen.getByRole("button", { name }));
+  const expected = projects.filter((p) => p.tech.includes(name.toUpperCase())).length;
+  expect(expected).toBeGreaterThan(0);
+  expect(screen.getAllByRole("heading", { level: 3 })).toHaveLength(expected);
+});

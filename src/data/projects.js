@@ -1,5 +1,99 @@
 const projects = [
   {
+    id: 23,
+    name: "Edge-Device Machine Learning for Malaria Diagnosis",
+    description:
+      "Master's thesis: eight classification algorithms trained, optimised and compared for malaria screening, with the selected model deployed as TensorFlow Lite in a React Native app with offline inference, SQLite storage and server sync.",
+    descriptionFull:
+      "This Master's thesis project screens for malaria from clinical intake data collected at rural health centres in Hoima District, Uganda, where connectivity is limited. Rapid test and microscopy results are excluded from the model inputs. Logistic regression, decision tree, random forest, extra trees, gradient boosting, support vector machine, multilayer perceptron and CatBoost classifiers were compared with stratified 5-fold cross-validation, then the strongest candidates were tuned with randomised hyperparameter search. Models were ranked on a weighted score of ROC-AUC, recall, F1, balanced accuracy and training cost, and checked for size and prediction time. The selected logistic regression model is converted to a TensorFlow Lite file of about 1.5 KB and runs entirely on the phone in a React Native app. Visits are stored in SQLite and synchronised to a FastAPI and MySQL backend when a connection is available. The system is designed for continual retraining: the training pipeline produces a new versioned model, and the app downloads and verifies it over the air.",
+    tech: [
+      "AI",
+      "MACHINE LEARNING",
+      "PYTHON",
+      "SCIKIT-LEARN",
+      "TENSORFLOW LITE",
+      "REACT NATIVE",
+      "SQLITE",
+      "FASTAPI",
+      "MYSQL",
+      "REACT",
+      "TYPESCRIPT",
+    ],
+    profilePhoto: "images/malaria-ml.png",
+    photos: [
+      "malaria-ml001.png",
+      "malaria-ml002.png",
+      "malaria-ml003.png",
+      "malaria-ml004.png",
+    ],
+    codeURL: "https://github.com/Edgar256/Optimised-Edge-Device-Machine-Learning-Model-For-Malaria-Diagnosis",
+    mobileCodeURL: "https://github.com/Edgar256/Edge-Device-Machine-Learning-Mobile-App",
+    role: "Software Engineer",
+    roleRecap:
+      "Software Engineer and researcher on my Master's thesis, covering the data pipeline, model selection and optimisation, the backend and dashboard, and the mobile app.",
+    contribution: [
+      "Built a reproducible Python pipeline for schema validation, data quality auditing, imputation, encoding and feature engineering.",
+      "Trained eight classifiers with stratified 5-fold cross-validation and tuned the strongest with randomised hyperparameter search.",
+      "Selected the deployment model using a weighted score of predictive metrics and training cost, plus checks on model size and prediction time.",
+      "Explained model behaviour with SHAP, permutation importance and partial dependence plots.",
+      "Converted the selected model to TensorFlow Lite, checking that its outputs match the original model within a set tolerance.",
+      "Built the React Native app with on-device inference, so screening works without a network connection.",
+      "Stored visits in SQLite with separate pending and synced tables, and synchronised them to the server in authenticated batches.",
+      "Added over-the-air model updates with semantic versioning and SHA-256 verification, falling back to the installed model if an update fails.",
+      "Built a FastAPI and MySQL backend with a React admin dashboard for users and patient visit records.",
+    ],
+  },
+  {
+    id: 22,
+    name: "Pixa Inventory Management System",
+    description:
+      "Software Engineer on Pixa Inventory, a multi-tenant, AI-powered inventory management platform with sales and expense tracking, stock alerts, reports and a React Native mobile app.",
+    descriptionFull:
+      "Pixa Inventory is a multi-tenant, AI-powered platform that helps businesses track products, sales, expenses and suppliers on the web and through a mobile app built in React Native. Pixa Assistant answers questions about the app and the business in plain language. Owners get a live dashboard of sales, profit and stock, low-stock alerts, reports for any time frame, custom roles with granular permissions, an audit log and subscription payments by MTN MoMo, Airtel Money or Visa.",
+    tech: ["NEXT.JS", "REACT", "REACT NATIVE", "AI", "SAAS", "MULTI-TENANT", "PAYMENTS", "ANDROID"],
+    profilePhoto: "images/pixa-inventory.png",
+    photos: [
+      "pixa-inventory001.png",
+      "pixa-inventory002.png",
+      "pixa-inventory003.png",
+      "pixa-inventory004.png",
+      "pixa-inventory005.png",
+    ],
+    websiteURL: "https://inventory.pixabits.net/",
+    role: "Software Engineer",
+    roleRecap:
+      "Software Engineer on the Pixa Inventory platform.",
+    contribution: [
+      "Engineered software for a multi-tenant, AI-powered inventory platform covering products, sales, expenses, suppliers and reporting, with a React Native mobile app.",
+    ],
+  },
+  {
+    id: 21,
+    name: "Pixa SACCO Loan Management System",
+    description:
+      "Software Engineer on Pixa SACCO, a multi-tenant SaaS that runs savings, loans, reporting and audit trails for savings cooperatives, with a web platform and a React Native mobile app for members.",
+    descriptionFull:
+      "Pixa SACCO is cloud-based management software for SACCOs, savings and investment groups, and microfinance institutions. Each organisation keeps its own members and records on a shared platform. It covers member registration and KYC, savings and share capital, the loan lifecycle from application and guarantors to repayment schedules and penalties, expense approvals, member statements, dashboards and an audit log. Members use a mobile app built in React Native to follow their savings, loans and contributions.",
+    tech: ["NEXT.JS", "REACT", "REACT NATIVE", "SAAS", "MULTI-TENANT", "ANDROID"],
+    profilePhoto: "images/pixa-sacco.png",
+    photos: [
+      "pixa-sacco001.png",
+      "pixa-sacco002.png",
+      "pixa-sacco003.png",
+      "pixa-sacco004.png",
+      "pixa-sacco005.png",
+      "pixa-sacco006.png",
+    ],
+    websiteURL: "https://sacco.pixabits.net/",
+    role: "Software Engineer",
+    roleRecap:
+      "Software Engineer on the Pixa SACCO platform, behind the web application and the member mobile app.",
+    contribution: [
+      "Engineered a multi-tenant platform where many organisations share one system while keeping their own members and records.",
+      "Built the system around savings, loans, expenses, reporting and audit trails.",
+    ],
+  },
+  {
     id: 1,
     name: "SIMBA TELECOM E-COMMERCE WEBSITE",
     description:

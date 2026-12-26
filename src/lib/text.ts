@@ -1,5 +1,9 @@
-const ACRONYMS = new Set(["JS", "PHP", "API", "APIS", "SEO", "UI", "UX", "AWS", "CMS", "SQL", "HTML", "CSS"]);
+const ACRONYMS = new Set(["AI", "JS", "PHP", "API", "APIS", "SEO", "UI", "UX", "AWS", "CMS", "SQL", "HTML", "CSS"]);
 const BRANDS: Record<string, string> = {
+  SAAS: "SaaS",
+  SQLITE: "SQLite",
+  FASTAPI: "FastAPI",
+  TENSORFLOW: "TensorFlow",
   RAFIKIAPP: "RafikiApp",
   FAVEAPP: "FaveApp",
   GETPOINTS: "GetPoints",

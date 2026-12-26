@@ -10,6 +10,7 @@ export type ProjectData = {
   profilePhoto?: string;
   websiteURL?: string;
   codeURL?: string;
+  mobileCodeURL?: string;
 };
 
 export default function WorkCard({
@@ -50,6 +51,11 @@ export default function WorkCard({
           {project.codeURL && (
             <a className="btn btn-ghost" href={project.codeURL} target="_blank" rel="noopener noreferrer">
               View code
+            </a>
+          )}
+          {project.mobileCodeURL && (
+            <a className="btn btn-ghost" href={project.mobileCodeURL} target="_blank" rel="noopener noreferrer">
+              Mobile app code
             </a>
           )}
         </div>
