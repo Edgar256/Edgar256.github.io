@@ -136,6 +136,11 @@ export default function Project() {
                     View code
                   </a>
                 )}
+                {project.mobileCodeURL && (
+                  <a className="btn btn-ghost" href={project.mobileCodeURL} target="_blank" rel="noopener noreferrer">
+                    Mobile app code
+                  </a>
+                )}
               </dd>
             </div>
           )}

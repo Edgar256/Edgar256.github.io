@@ -15,8 +15,8 @@ const src = readFileSync(root("src/data/projects.js"), "utf8").replace(/export d
 const projects = vm.runInNewContext(`${src}\nprojects`);
 
 // Same rules as src/lib/text.ts (tidy) and src/lib/seo.ts (summarize). Keep them in sync.
-const ACRONYMS = new Set(["JS", "PHP", "API", "APIS", "SEO", "UI", "UX", "AWS", "CMS", "SQL", "HTML", "CSS"]);
-const BRANDS = { RAFIKIAPP: "RafikiApp", FAVEAPP: "FaveApp", GETPOINTS: "GetPoints", MONGODB: "MongoDB", MYSQL: "MySQL", GRAPHQL: "GraphQL", WORDPRESS: "WordPress", TYPESCRIPT: "TypeScript", JAVASCRIPT: "JavaScript", NODEJS: "Node.js", "NEXT.JS": "Next.js" };
+const ACRONYMS = new Set(["AI", "JS", "PHP", "API", "APIS", "SEO", "UI", "UX", "AWS", "CMS", "SQL", "HTML", "CSS"]);
+const BRANDS = { SAAS: "SaaS", SQLITE: "SQLite", FASTAPI: "FastAPI", TENSORFLOW: "TensorFlow", RAFIKIAPP: "RafikiApp", FAVEAPP: "FaveApp", GETPOINTS: "GetPoints", MONGODB: "MongoDB", MYSQL: "MySQL", GRAPHQL: "GraphQL", WORDPRESS: "WordPress", TYPESCRIPT: "TypeScript", JAVASCRIPT: "JavaScript", NODEJS: "Node.js", "NEXT.JS": "Next.js" };
 const tidy = (t) =>
   t !== t.toUpperCase()
     ? t

@@ -1,5 +1,8 @@
 const techStack = [
   "ALL",
+  "AI",
+  "MACHINE LEARNING",
+  "PYTHON",
   "REACT","REACT NATIVE",
   "JAVASCRIPT",
   "TYPESCRIPT",
